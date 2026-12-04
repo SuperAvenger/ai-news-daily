@@ -710,8 +710,8 @@ def notify_billing_failure() -> None:
 
 
 def save_output(items: list[dict[str, Any]], generated_at: datetime) -> Path:
-    output_dir = REPO_ROOT / "output"
-    output_dir.mkdir(exist_ok=True)
+    output_dir = Path(os.environ.get("OUTPUT_DIR", "").strip() or (REPO_ROOT / "output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
     target = output_dir / "ai-news.json"
     payload = {
         "generated_at": generated_at.isoformat(),
