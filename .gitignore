@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+
+# Runtime outputs & archive bundles
+output/
+archive_bundle/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+*.log
